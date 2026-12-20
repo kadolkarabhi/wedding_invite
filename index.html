@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Abhishek & Vaishnavi | Royal Wedding Invitation</title>
+
+  <!-- Google Fonts for Royal Indian Editorial Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --maroon-deep: #2a060c;
+      --maroon: #3b0a12;
+      --maroon-rich: #560d18;
+      --gold: #d4af37;
+      --gold-light: #f3d98b;
+      --gold-dark: #9a741b;
+      --ivory: #fff8ee;
+      --ivory-soft: #f9efe1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--maroon-deep);
+      color: var(--ivory);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Gold Shimmer Text */
+    .gold-text {
+      background: linear-gradient(135deg, #b88a1e 0%, #f3d98b 35%, #d4af37 55%, #fff2c2 75%, #a87b16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.12), inset 0 0 20px rgba(212, 175, 55, 0.08);
+    }
+
+    /* Subtle Royal Background Texture */
+    .royal-bg {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(122, 22, 38, 0.65) 0%, transparent 60%),
+        radial-gradient(circle at 10% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 90% 30%, rgba(212, 175, 55, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #2a060c 0%, #3b0a12 40%, #240409 100%);
+    }
+
+    /* ===========================
+       STAGE 1: 3D ROYAL DOORS
+       =========================== */
+    #door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      perspective: 1800px;
+      display: flex;
+      overflow: hidden;
+      background: #1a0307;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #door-overlay.opened {
+      pointer-events: none;
+    }
+
+    #door-overlay.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background:
+        radial-gradient(circle at center, rgba(96, 17, 30, 0.95) 0%, rgba(44, 7, 13, 0.98) 100%);
+      transition: transform 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      border-bottom: 4px solid var(--gold-dark);
+    }
+
+    .door-left {
+      transform-origin: left center;
+      border-right: 2px solid var(--gold);
+      box-shadow: inset -20px 0 45px rgba(0, 0, 0, 0.7), 6px 0 25px rgba(0, 0, 0, 0.6);
+      justify-content: flex-end;
+    }
+
+    .door-right {
+      transform-origin: right center;
+      border-left: 2px solid var(--gold);
+      box-shadow: inset 20px 0 45px rgba(0, 0, 0, 0.7), -6px 0 25px rgba(0, 0, 0, 0.6);
+      justify-content: flex-start;
+    }
+
+    #door-overlay.opened .door-left {
+      transform: rotateY(-108deg);
+    }
+
+    #door-overlay.opened .door-right {
+      transform: rotateY(108deg);
+    }
+
+    /* Carved Door Inner Frame Pattern */
+    .door-carving {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      pointer-events: none;
+      border-radius: 6px;
+    }
+    .door-carving::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(243, 217, 139, 0.35);
+      border-radius: 4px;
+    }
+
+    /* Center Seal & Controls Layer over the Doors */
+    #door-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      pointer-events: auto;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #door-overlay.opened #door-ui {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    /* Pulsing Wax Seal / Monogram */
+    .wax-seal {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fff0bd 0%, #d4af37 35%, #8d6412 85%, #5c3f08 100%);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        0 0 0 6px rgba(212, 175, 55, 0.22),
+        inset 0 2px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 10px rgba(59, 10, 18, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      animation: sealPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(0,0,0,0.65), 0 0 0 6px rgba(212,175,55,0.22); }
+      50% { transform: scale(1.05); box-shadow: 0 14px 38px rgba(0,0,0,0.75), 0 0 0 12px rgba(212,175,55,0.34); }
+    }
+
+    .seal-hint {
+      margin: -0.75rem 0 1.5rem;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      animation: hintGlow 2s ease-in-out infinite;
+    }
+    @keyframes hintGlow {
+      50% { text-shadow: 0 0 14px #f3d98b; opacity: 0.7; }
+    }
+    .wax-seal:focus-visible { outline: 3px solid #fff0bd; outline-offset: 7px; }
+    @media (prefers-reduced-motion: reduce) {
+      .wax-seal, .seal-hint { animation: none; }
+      .door-panel { transition-duration: 0.01s; }
+    }
+
+    /* Corner Mandala Rotation */
+    .mandala-spin-slow {
+      animation: slowSpin 48s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scratch Card Container */
+    .scratch-container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 170px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      user-select: none;
+      touch-action: none;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      z-index: 2;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Reveal Animation on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Canvas for Petals & Sparkles */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Top Control Buttons */
+    .floating-btn {
+      background: rgba(42, 6, 12, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #f3d98b;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s ease;
+    }
+    .floating-btn:hover {
+      background: rgba(86, 13, 24, 0.95);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="royal-bg text-[#fff8ee] antialiased selection:bg-[#d4af37]/30 selection:text-[#fff8ee]">
+
+  <!-- Full-Screen Canvas for Marigold Petals & Golden Sparkles -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Automatically Attached Background Wedding Music (Loops Infinitely) -->
+  <audio id="bg-music" src="wedding-song.mp3" autoplay loop playsinline preload="auto"></audio>
+
+  <!-- Floating Quick Controls (Petals Toggle Only) -->
+  <div class="fixed top-4 right-4 z-[95] flex items-center gap-2">
+    <button id="toggle-petals-btn" type="button" title="Toggle Petals"
+      class="floating-btn flex items-center justify-center w-10 h-10 rounded-full text-sm cursor-pointer">
+      🌸
+    </button>
+  </div>
+
+  <!-- ==========================================
+       STAGE 1: ROYAL CARVED PALACE DOORS
+       ========================================== -->
+  <div id="door-overlay" aria-label="Royal Wedding Door Reveal">
+    <!-- Left Door -->
+    <div class="door-panel door-left">
+      <div class="door-carving"></div>
+      <!-- Intricate Carved Arch SVG (Left Half) -->
+      <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 400 800" preserveAspectRatio="xMaxYMid slice">
+        <defs>
+          <pattern id="royalLatticeL" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#d4af37" stroke-width="0.9"/>
+            <circle cx="30" cy="30" r="6" fill="none" stroke="#f3d98b" stroke-width="0.8"/>
+            <circle cx="30" cy="30" r="2" fill="#d4af37"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="800" fill="url(#royalLatticeL)"/>
+        <path d="M400 120 Q200 150 180 400 Q200 650 400 680" fill="none" stroke="#f3d98b" stroke-width="3"/>
+        <path d="M400 150 Q230 180 215 400 Q230 620 400 650" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Right Door -->
+    <div class="door-panel door-right">
+      <div class="door-carving"></div>
+      <!-- Intricate Carved Arch SVG (Right Half) -->
+      <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 400 800" preserveAspectRatio="xMinYMid slice">
+        <defs>
+          <pattern id="royalLatticeR" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#d4af37" stroke-width="0.9"/>
+            <circle cx="30" cy="30" r="6" fill="none" stroke="#f3d98b" stroke-width="0.8"/>
+            <circle cx="30" cy="30" r="2" fill="#d4af37"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="800" fill="url(#royalLatticeR)"/>
+        <path d="M0 120 Q200 150 220 400 Q200 650 0 680" fill="none" stroke="#f3d98b" stroke-width="3"/>
+        <path d="M0 150 Q170 180 185 400 Q170 620 0 650" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- Center Door UI Overlay -->
+    <div id="door-ui">
+      <p class="text-sm sm:text-base tracking-[0.25em] uppercase text-[#f3d98b] mb-2 font-semibold text-center drop-shadow">
+        || श्री गणेशाय नमः ||
+      </p>
+      <p class="text-xs sm:text-sm tracking-[0.22em] uppercase text-[#fff8ee]/80 mb-6 text-center">
+        You are cordially invited to the wedding of
+      </p>
+
+      <!-- Wax Seal Monogram -->
+      <button id="wax-seal-btn" type="button" aria-label="Tap to open royal wedding doors" class="wax-seal mb-6 focus:outline-none">
+        <div class="w-[96px] h-[96px] rounded-full border border-[#3b0a12]/40 flex flex-col items-center justify-center">
+          <span class="font-cinzel text-2xl font-bold text-[#3b0a12] tracking-wider leading-none">A & V</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-[#3b0a12]/80 font-bold mt-1">2027</span>
+        </div>
+      </button>
+      <p class="seal-hint">Tap the golden seal</p>
+
+      <h2 class="font-script text-5xl sm:text-6xl gold-text mb-1 drop-shadow-lg text-center">
+        Abhishek &amp; Vaishnavi
+      </h2>
+      <p class="text-sm sm:text-base tracking-[0.2em] uppercase text-[#f3d98b]/90 mb-8 text-center">
+        29th January 2027 • 12:07 PM
+      </p>
+
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       STAGE 2: MAIN WEDDING INVITATION
+       ========================================== -->
+  <main class="relative z-10 min-h-screen w-full overflow-x-hidden">
+
+    <!-- Decorative Top Corner Mandalas -->
+    <svg class="fixed -top-20 -left-20 w-52 h-52 sm:w-64 sm:h-64 text-[#d4af37] opacity-[0.12] pointer-events-none mandala-spin-slow z-0" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="90" stroke-width="1"/>
+      <circle cx="100" cy="100" r="70" stroke-width="1" stroke-dasharray="6 4"/>
+      <circle cx="100" cy="100" r="48" stroke-width="1.2"/>
+      <g stroke-width="1">
+        <path d="M100 10 L110 45 L100 55 L90 45 Z"/>
+        <path d="M100 190 L110 155 L100 145 L90 155 Z"/>
+        <path d="M10 100 L45 110 L55 100 L45 90 Z"/>
+        <path d="M190 100 L155 110 L145 100 L155 90 Z"/>
+        <path d="M36 36 L66 56 L66 66 L56 66 Z"/>
+        <path d="M164 36 L144 66 L134 66 L134 56 Z"/>
+        <path d="M36 164 L56 134 L66 134 L66 144 Z"/>
+        <path d="M164 164 L134 144 L134 134 L144 134 Z"/>
+      </g>
+    </svg>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[92vh] flex flex-col items-center justify-center px-5 py-16 text-center">
+      <!-- Subtle Gold Ornamental Arch Frame -->
+      <div class="w-full max-w-2xl mx-auto p-6 sm:p-12 rounded-[2.5rem] gold-border bg-[#2e070e]/55 backdrop-blur-sm relative">
+        <!-- Blessing Header -->
+        <p class="text-base sm:text-xl tracking-[0.22em] text-[#f3d98b] font-semibold mb-3">
+          || श्री गणेशाय नमः ||
+        </p>
+
+        <!-- Ornamental Divider -->
+        <div class="flex items-center justify-center gap-3 mb-6 opacity-80">
+          <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#d4af37]"></span>
+          <span class="text-[#d4af37] text-lg">✦</span>
+          <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#d4af37]"></span>
+        </div>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-[#fff8ee]/80 mb-6">
+          Together with their families
+        </p>
+
+        <!-- Bride & Groom Names -->
+        <div class="space-y-1 sm:space-y-2 mb-6">
+          <h1 class="font-script text-6xl sm:text-8xl gold-text leading-tight drop-shadow">
+            Abhishek
+          </h1>
+          <div class="font-cinzel text-xl sm:text-2xl text-[#f3d98b]/90 tracking-widest">
+            &amp;
+          </div>
+          <h1 class="font-script text-6xl sm:text-8xl gold-text leading-tight drop-shadow">
+            Vaishnavi
+          </h1>
+        </div>
+
+        <p class="text-base sm:text-lg italic text-[#f9efe1]/90 max-w-md mx-auto mb-8 leading-relaxed">
+          Request the honour of your gracious presence and blessings as they unite in the sacred bond of marriage.
+        </p>
+
+        <!-- Date Badge -->
+        <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-6 py-3 rounded-full border border-[#d4af37]/60 bg-[#3b0a12]/80 shadow-lg">
+          <span class="text-sm sm:text-base font-semibold tracking-[0.14em] uppercase text-[#f3d98b]">
+            Friday, 29th January 2027
+          </span>
+          <span class="hidden sm:inline text-[#d4af37]">•</span>
+          <span class="text-sm sm:text-base font-semibold tracking-[0.14em] text-[#fff8ee]">
+            12:07 PM
+          </span>
+        </div>
+
+        <!-- Scroll Prompt -->
+        <div class="mt-10 flex flex-col items-center opacity-70 animate-bounce">
+          <span class="text-[11px] uppercase tracking-[0.25em] text-[#f3d98b] mb-1">Scroll Down</span>
+          <svg class="w-4 h-4 text-[#f3d98b]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE COUNTDOWN SECTION -->
+    <section class="py-12 px-5 reveal">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#d4af37] mb-2">Counting Down To</p>
+        <h2 class="font-cinzel text-2xl sm:text-3xl gold-text mb-8">The Auspicious Muhurat</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+          <div class="rounded-2xl p-4 sm:p-5 gold-border bg-[#340810]/75 backdrop-blur-sm">
+            <div id="cd-days" class="font-cinzel text-3xl sm:text-4xl font-bold text-[#f3d98b]">--</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#fff8ee]/75 mt-1">Days</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 gold-border bg-[#340810]/75 backdrop-blur-sm">
+            <div id="cd-hours" class="font-cinzel text-3xl sm:text-4xl font-bold text-[#f3d98b]">--</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#fff8ee]/75 mt-1">Hours</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 gold-border bg-[#340810]/75 backdrop-blur-sm">
+            <div id="cd-minutes" class="font-cinzel text-3xl sm:text-4xl font-bold text-[#f3d98b]">--</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#fff8ee]/75 mt-1">Minutes</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 gold-border bg-[#340810]/75 backdrop-blur-sm">
+            <div id="cd-seconds" class="font-cinzel text-3xl sm:text-4xl font-bold text-[#f3d98b]">--</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#fff8ee]/75 mt-1">Seconds</div>
+          </div>
+        </div>
+        <p id="cd-note" class="text-xs sm:text-sm text-[#fff8ee]/65 mt-4 italic">
+          Time remaining until 29th January 2027, 12:07 PM IST
+        </p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCRATCH-TO-REVEAL SECTION -->
+    <section class="py-12 px-5 reveal">
+      <div class="max-w-xl mx-auto text-center">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#d4af37] mb-2">Interactive Surprise</p>
+        <h2 class="font-cinzel text-2xl sm:text-3xl gold-text mb-3">Scratch to Reveal</h2>
+        <p class="text-sm sm:text-base text-[#fff8ee]/80 mb-6">
+          Gently rub the golden foil below with your finger or mouse to uncover the auspicious Muhurat.
+        </p>
+
+        <div class="scratch-container">
+          <!-- Underneath Message -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-5 bg-gradient-to-br from-[#fff8ee] to-[#f2e2c8] text-[#3b0a12]">
+            <p class="text-xs uppercase tracking-[0.25em] text-[#8d6412] font-bold mb-1">Save The Date</p>
+            <p class="font-cinzel text-xl sm:text-2xl font-bold text-[#560d18]">29th Jan 2027</p>
+            <p class="text-base sm:text-lg font-semibold text-[#3b0a12] mt-0.5">12:07 PM (Muhurat)</p>
+            <p class="font-script text-2xl sm:text-3xl text-[#9a741b] mt-1">A new chapter begins!</p>
+          </div>
+          <!-- Golden Foil Canvas -->
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <button id="reveal-scratch-btn" type="button"
+          class="mt-4 text-xs uppercase tracking-[0.22em] text-[#f3d98b]/85 underline underline-offset-4 hover:text-[#f3d98b] transition cursor-pointer">
+          Tap to Reveal Instantly
+        </button>
+      </div>
+    </section>
+
+    <!-- EVENT DETAILS & CALENDAR CARD -->
+    <section class="py-12 px-5 reveal">
+      <div class="max-w-2xl mx-auto rounded-3xl p-7 sm:p-10 gold-border bg-[#30070e]/75 backdrop-blur-sm text-center">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#d4af37] mb-2">The Ceremony</p>
+        <h2 class="font-cinzel text-2xl sm:text-3xl gold-text mb-6">Wedding Muhurat</h2>
+
+        <div class="space-y-5 text-[#fff8ee]/90">
+          <div class="p-5 rounded-2xl bg-[#240409]/65 border border-[#d4af37]/30">
+            <p class="text-xs uppercase tracking-[0.24em] text-[#f3d98b] mb-1">Date &amp; Time</p>
+            <p class="text-xl sm:text-2xl font-semibold">Friday, 29th January 2027</p>
+            <p class="text-base sm:text-lg text-[#f3d98b] mt-0.5">Muhurat at 12:07 PM IST</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#240409]/65 border border-[#d4af37]/30">
+            <p class="text-xs uppercase tracking-[0.24em] text-[#f3d98b] mb-1">Venue</p>
+            <p class="text-xl sm:text-2xl font-semibold">Padmpratp Multipurpose Hall</p>
+            <p class="text-base sm:text-lg mt-1">Sangli Road, In front of old Raj Castle, Ichalkranji</p>
+            <svg role="img" aria-label="QR code for venue in Google Maps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="180" height="180" style="display:block;margin:16px auto;background:white;border-radius:8px;shape-rendering:crispEdges"><path fill="white" d="M0 0h41v41H0z"/><path fill="black" d="M4 4h1v1h-1z M5 4h1v1h-1z M6 4h1v1h-1z M7 4h1v1h-1z M8 4h1v1h-1z M9 4h1v1h-1z M10 4h1v1h-1z M13 4h1v1h-1z M16 4h1v1h-1z M17 4h1v1h-1z M20 4h1v1h-1z M21 4h1v1h-1z M27 4h1v1h-1z M28 4h1v1h-1z M30 4h1v1h-1z M31 4h1v1h-1z M32 4h1v1h-1z M33 4h1v1h-1z M34 4h1v1h-1z M35 4h1v1h-1z M36 4h1v1h-1z M4 5h1v1h-1z M10 5h1v1h-1z M14 5h1v1h-1z M15 5h1v1h-1z M16 5h1v1h-1z M18 5h1v1h-1z M19 5h1v1h-1z M20 5h1v1h-1z M22 5h1v1h-1z M23 5h1v1h-1z M24 5h1v1h-1z M25 5h1v1h-1z M26 5h1v1h-1z M27 5h1v1h-1z M28 5h1v1h-1z M30 5h1v1h-1z M36 5h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M7 6h1v1h-1z M8 6h1v1h-1z M10 6h1v1h-1z M12 6h1v1h-1z M13 6h1v1h-1z M14 6h1v1h-1z M16 6h1v1h-1z M17 6h1v1h-1z M18 6h1v1h-1z M20 6h1v1h-1z M23 6h1v1h-1z M26 6h1v1h-1z M30 6h1v1h-1z M32 6h1v1h-1z M33 6h1v1h-1z M34 6h1v1h-1z M36 6h1v1h-1z M4 7h1v1h-1z M6 7h1v1h-1z M7 7h1v1h-1z M8 7h1v1h-1z M10 7h1v1h-1z M13 7h1v1h-1z M14 7h1v1h-1z M15 7h1v1h-1z M17 7h1v1h-1z M18 7h1v1h-1z M19 7h1v1h-1z M22 7h1v1h-1z M23 7h1v1h-1z M26 7h1v1h-1z M27 7h1v1h-1z M30 7h1v1h-1z M32 7h1v1h-1z M33 7h1v1h-1z M34 7h1v1h-1z M36 7h1v1h-1z M4 8h1v1h-1z M6 8h1v1h-1z M7 8h1v1h-1z M8 8h1v1h-1z M10 8h1v1h-1z M14 8h1v1h-1z M18 8h1v1h-1z M23 8h1v1h-1z M25 8h1v1h-1z M26 8h1v1h-1z M30 8h1v1h-1z M32 8h1v1h-1z M33 8h1v1h-1z M34 8h1v1h-1z M36 8h1v1h-1z M4 9h1v1h-1z M10 9h1v1h-1z M13 9h1v1h-1z M17 9h1v1h-1z M23 9h1v1h-1z M24 9h1v1h-1z M27 9h1v1h-1z M28 9h1v1h-1z M30 9h1v1h-1z M36 9h1v1h-1z M4 10h1v1h-1z M5 10h1v1h-1z M6 10h1v1h-1z M7 10h1v1h-1z M8 10h1v1h-1z M9 10h1v1h-1z M10 10h1v1h-1z M12 10h1v1h-1z M14 10h1v1h-1z M16 10h1v1h-1z M18 10h1v1h-1z M20 10h1v1h-1z M22 10h1v1h-1z M24 10h1v1h-1z M26 10h1v1h-1z M28 10h1v1h-1z M30 10h1v1h-1z M31 10h1v1h-1z M32 10h1v1h-1z M33 10h1v1h-1z M34 10h1v1h-1z M35 10h1v1h-1z M36 10h1v1h-1z M12 11h1v1h-1z M13 11h1v1h-1z M14 11h1v1h-1z M16 11h1v1h-1z M17 11h1v1h-1z M18 11h1v1h-1z M20 11h1v1h-1z M21 11h1v1h-1z M22 11h1v1h-1z M24 11h1v1h-1z M25 11h1v1h-1z M26 11h1v1h-1z M28 11h1v1h-1z M4 12h1v1h-1z M5 12h1v1h-1z M6 12h1v1h-1z M8 12h1v1h-1z M9 12h1v1h-1z M10 12h1v1h-1z M11 12h1v1h-1z M12 12h1v1h-1z M14 12h1v1h-1z M15 12h1v1h-1z M18 12h1v1h-1z M19 12h1v1h-1z M21 12h1v1h-1z M23 12h1v1h-1z M25 12h1v1h-1z M26 12h1v1h-1z M27 12h1v1h-1z M28 12h1v1h-1z M29 12h1v1h-1z M30 12h1v1h-1z M34 12h1v1h-1z M4 13h1v1h-1z M11 13h1v1h-1z M14 13h1v1h-1z M15 13h1v1h-1z M18 13h1v1h-1z M19 13h1v1h-1z M21 13h1v1h-1z M22 13h1v1h-1z M25 13h1v1h-1z M26 13h1v1h-1z M28 13h1v1h-1z M30 13h1v1h-1z M33 13h1v1h-1z M36 13h1v1h-1z M5 14h1v1h-1z M7 14h1v1h-1z M10 14h1v1h-1z M13 14h1v1h-1z M17 14h1v1h-1z M26 14h1v1h-1z M28 14h1v1h-1z M30 14h1v1h-1z M32 14h1v1h-1z M33 14h1v1h-1z M35 14h1v1h-1z M36 14h1v1h-1z M4 15h1v1h-1z M5 15h1v1h-1z M8 15h1v1h-1z M9 15h1v1h-1z M15 15h1v1h-1z M19 15h1v1h-1z M21 15h1v1h-1z M23 15h1v1h-1z M25 15h1v1h-1z M26 15h1v1h-1z M28 15h1v1h-1z M29 15h1v1h-1z M31 15h1v1h-1z M33 15h1v1h-1z M35 15h1v1h-1z M6 16h1v1h-1z M8 16h1v1h-1z M10 16h1v1h-1z M16 16h1v1h-1z M20 16h1v1h-1z M21 16h1v1h-1z M22 16h1v1h-1z M24 16h1v1h-1z M30 16h1v1h-1z M31 16h1v1h-1z M33 16h1v1h-1z M36 16h1v1h-1z M6 17h1v1h-1z M7 17h1v1h-1z M8 17h1v1h-1z M9 17h1v1h-1z M12 17h1v1h-1z M13 17h1v1h-1z M15 17h1v1h-1z M16 17h1v1h-1z M17 17h1v1h-1z M19 17h1v1h-1z M20 17h1v1h-1z M22 17h1v1h-1z M23 17h1v1h-1z M24 17h1v1h-1z M26 17h1v1h-1z M27 17h1v1h-1z M28 17h1v1h-1z M29 17h1v1h-1z M30 17h1v1h-1z M33 17h1v1h-1z M34 17h1v1h-1z M36 17h1v1h-1z M4 18h1v1h-1z M6 18h1v1h-1z M7 18h1v1h-1z M9 18h1v1h-1z M10 18h1v1h-1z M12 18h1v1h-1z M13 18h1v1h-1z M14 18h1v1h-1z M15 18h1v1h-1z M16 18h1v1h-1z M18 18h1v1h-1z M19 18h1v1h-1z M20 18h1v1h-1z M24 18h1v1h-1z M25 18h1v1h-1z M26 18h1v1h-1z M29 18h1v1h-1z M31 18h1v1h-1z M32 18h1v1h-1z M35 18h1v1h-1z M36 18h1v1h-1z M4 19h1v1h-1z M5 19h1v1h-1z M6 19h1v1h-1z M7 19h1v1h-1z M16 19h1v1h-1z M17 19h1v1h-1z M18 19h1v1h-1z M20 19h1v1h-1z M21 19h1v1h-1z M22 19h1v1h-1z M23 19h1v1h-1z M24 19h1v1h-1z M25 19h1v1h-1z M28 19h1v1h-1z M29 19h1v1h-1z M30 19h1v1h-1z M31 19h1v1h-1z M33 19h1v1h-1z M35 19h1v1h-1z M4 20h1v1h-1z M5 20h1v1h-1z M6 20h1v1h-1z M7 20h1v1h-1z M9 20h1v1h-1z M10 20h1v1h-1z M11 20h1v1h-1z M12 20h1v1h-1z M13 20h1v1h-1z M14 20h1v1h-1z M15 20h1v1h-1z M18 20h1v1h-1z M19 20h1v1h-1z M21 20h1v1h-1z M23 20h1v1h-1z M24 20h1v1h-1z M27 20h1v1h-1z M28 20h1v1h-1z M29 20h1v1h-1z M30 20h1v1h-1z M35 20h1v1h-1z M36 20h1v1h-1z M4 21h1v1h-1z M7 21h1v1h-1z M8 21h1v1h-1z M9 21h1v1h-1z M11 21h1v1h-1z M13 21h1v1h-1z M14 21h1v1h-1z M15 21h1v1h-1z M18 21h1v1h-1z M19 21h1v1h-1z M21 21h1v1h-1z M23 21h1v1h-1z M24 21h1v1h-1z M25 21h1v1h-1z M29 21h1v1h-1z M30 21h1v1h-1z M34 21h1v1h-1z M36 21h1v1h-1z M4 22h1v1h-1z M5 22h1v1h-1z M6 22h1v1h-1z M10 22h1v1h-1z M12 22h1v1h-1z M17 22h1v1h-1z M22 22h1v1h-1z M24 22h1v1h-1z M25 22h1v1h-1z M28 22h1v1h-1z M29 22h1v1h-1z M30 22h1v1h-1z M33 22h1v1h-1z M35 22h1v1h-1z M36 22h1v1h-1z M4 23h1v1h-1z M5 23h1v1h-1z M6 23h1v1h-1z M11 23h1v1h-1z M12 23h1v1h-1z M14 23h1v1h-1z M15 23h1v1h-1z M19 23h1v1h-1z M21 23h1v1h-1z M22 23h1v1h-1z M24 23h1v1h-1z M25 23h1v1h-1z M27 23h1v1h-1z M28 23h1v1h-1z M30 23h1v1h-1z M32 23h1v1h-1z M33 23h1v1h-1z M35 23h1v1h-1z M5 24h1v1h-1z M6 24h1v1h-1z M7 24h1v1h-1z M8 24h1v1h-1z M9 24h1v1h-1z M10 24h1v1h-1z M11 24h1v1h-1z M16 24h1v1h-1z M20 24h1v1h-1z M21 24h1v1h-1z M25 24h1v1h-1z M26 24h1v1h-1z M27 24h1v1h-1z M28 24h1v1h-1z M29 24h1v1h-1z M30 24h1v1h-1z M35 24h1v1h-1z M36 24h1v1h-1z M6 25h1v1h-1z M8 25h1v1h-1z M9 25h1v1h-1z M15 25h1v1h-1z M16 25h1v1h-1z M17 25h1v1h-1z M19 25h1v1h-1z M20 25h1v1h-1z M21 25h1v1h-1z M25 25h1v1h-1z M26 25h1v1h-1z M28 25h1v1h-1z M29 25h1v1h-1z M30 25h1v1h-1z M31 25h1v1h-1z M34 25h1v1h-1z M36 25h1v1h-1z M4 26h1v1h-1z M7 26h1v1h-1z M10 26h1v1h-1z M11 26h1v1h-1z M12 26h1v1h-1z M13 26h1v1h-1z M14 26h1v1h-1z M15 26h1v1h-1z M16 26h1v1h-1z M18 26h1v1h-1z M19 26h1v1h-1z M20 26h1v1h-1z M21 26h1v1h-1z M22 26h1v1h-1z M24 26h1v1h-1z M25 26h1v1h-1z M29 26h1v1h-1z M31 26h1v1h-1z M33 26h1v1h-1z M35 26h1v1h-1z M36 26h1v1h-1z M5 27h1v1h-1z M6 27h1v1h-1z M7 27h1v1h-1z M12 27h1v1h-1z M14 27h1v1h-1z M16 27h1v1h-1z M17 27h1v1h-1z M18 27h1v1h-1z M20 27h1v1h-1z M21 27h1v1h-1z M22 27h1v1h-1z M25 27h1v1h-1z M26 27h1v1h-1z M28 27h1v1h-1z M30 27h1v1h-1z M31 27h1v1h-1z M35 27h1v1h-1z M4 28h1v1h-1z M6 28h1v1h-1z M7 28h1v1h-1z M8 28h1v1h-1z M9 28h1v1h-1z M10 28h1v1h-1z M12 28h1v1h-1z M14 28h1v1h-1z M15 28h1v1h-1z M18 28h1v1h-1z M19 28h1v1h-1z M22 28h1v1h-1z M23 28h1v1h-1z M28 28h1v1h-1z M29 28h1v1h-1z M30 28h1v1h-1z M31 28h1v1h-1z M32 28h1v1h-1z M12 29h1v1h-1z M14 29h1v1h-1z M15 29h1v1h-1z M18 29h1v1h-1z M19 29h1v1h-1z M24 29h1v1h-1z M25 29h1v1h-1z M26 29h1v1h-1z M27 29h1v1h-1z M28 29h1v1h-1z M32 29h1v1h-1z M34 29h1v1h-1z M35 29h1v1h-1z M36 29h1v1h-1z M4 30h1v1h-1z M5 30h1v1h-1z M6 30h1v1h-1z M7 30h1v1h-1z M8 30h1v1h-1z M9 30h1v1h-1z M10 30h1v1h-1z M12 30h1v1h-1z M13 30h1v1h-1z M17 30h1v1h-1z M21 30h1v1h-1z M26 30h1v1h-1z M27 30h1v1h-1z M28 30h1v1h-1z M30 30h1v1h-1z M32 30h1v1h-1z M33 30h1v1h-1z M34 30h1v1h-1z M35 30h1v1h-1z M36 30h1v1h-1z M4 31h1v1h-1z M10 31h1v1h-1z M12 31h1v1h-1z M15 31h1v1h-1z M19 31h1v1h-1z M24 31h1v1h-1z M25 31h1v1h-1z M26 31h1v1h-1z M28 31h1v1h-1z M32 31h1v1h-1z M4 32h1v1h-1z M6 32h1v1h-1z M7 32h1v1h-1z M8 32h1v1h-1z M10 32h1v1h-1z M12 32h1v1h-1z M13 32h1v1h-1z M14 32h1v1h-1z M16 32h1v1h-1z M20 32h1v1h-1z M25 32h1v1h-1z M28 32h1v1h-1z M29 32h1v1h-1z M30 32h1v1h-1z M31 32h1v1h-1z M32 32h1v1h-1z M36 32h1v1h-1z M4 33h1v1h-1z M6 33h1v1h-1z M7 33h1v1h-1z M8 33h1v1h-1z M10 33h1v1h-1z M13 33h1v1h-1z M14 33h1v1h-1z M15 33h1v1h-1z M16 33h1v1h-1z M17 33h1v1h-1z M19 33h1v1h-1z M20 33h1v1h-1z M21 33h1v1h-1z M23 33h1v1h-1z M24 33h1v1h-1z M25 33h1v1h-1z M26 33h1v1h-1z M27 33h1v1h-1z M28 33h1v1h-1z M32 33h1v1h-1z M33 33h1v1h-1z M36 33h1v1h-1z M4 34h1v1h-1z M6 34h1v1h-1z M7 34h1v1h-1z M8 34h1v1h-1z M10 34h1v1h-1z M12 34h1v1h-1z M13 34h1v1h-1z M15 34h1v1h-1z M16 34h1v1h-1z M18 34h1v1h-1z M19 34h1v1h-1z M20 34h1v1h-1z M22 34h1v1h-1z M24 34h1v1h-1z M25 34h1v1h-1z M27 34h1v1h-1z M31 34h1v1h-1z M32 34h1v1h-1z M33 34h1v1h-1z M34 34h1v1h-1z M36 34h1v1h-1z M4 35h1v1h-1z M10 35h1v1h-1z M12 35h1v1h-1z M13 35h1v1h-1z M14 35h1v1h-1z M16 35h1v1h-1z M17 35h1v1h-1z M18 35h1v1h-1z M20 35h1v1h-1z M21 35h1v1h-1z M22 35h1v1h-1z M23 35h1v1h-1z M24 35h1v1h-1z M25 35h1v1h-1z M27 35h1v1h-1z M28 35h1v1h-1z M30 35h1v1h-1z M31 35h1v1h-1z M35 35h1v1h-1z M4 36h1v1h-1z M5 36h1v1h-1z M6 36h1v1h-1z M7 36h1v1h-1z M8 36h1v1h-1z M9 36h1v1h-1z M10 36h1v1h-1z M12 36h1v1h-1z M13 36h1v1h-1z M14 36h1v1h-1z M15 36h1v1h-1z M18 36h1v1h-1z M19 36h1v1h-1z M22 36h1v1h-1z M24 36h1v1h-1z M28 36h1v1h-1z M29 36h1v1h-1z M32 36h1v1h-1z M33 36h1v1h-1z M35 36h1v1h-1z M36 36h1v1h-1z"/></svg>
+            <p class="text-sm mb-3">Scan the QR code to find the venue</p>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Padmpratp+Multipurpose+Hall%2C+Sangli+Road%2C+In+front+of+old+Raj+Castle%2C+Ichalkranji" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 rounded-full font-semibold" style="background:#d4af37;color:#3b0a12;text-decoration:none">Get Directions in Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button id="add-calendar-btn" type="button"
+            class="px-6 py-3 rounded-full text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-[#3b0a12] bg-gradient-to-r from-[#f3d98b] via-[#d4af37] to-[#f3d98b] shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+            📅 Add to Calendar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BLESSINGS & RSVP SECTION -->
+    <section class="py-12 px-5 reveal">
+      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Shower Blessings Card -->
+        <div class="rounded-3xl p-6 gold-border bg-[#30070e]/75 backdrop-blur-sm text-center flex flex-col items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-1">Send Your Love</p>
+            <h3 class="font-cinzel text-xl gold-text mb-2">Shower Blessings</h3>
+            <p class="text-sm text-[#fff8ee]/75 mb-5">
+              Tap below to rain marigold petals &amp; warm wishes on the couple.
+            </p>
+          </div>
+          <div class="w-full">
+            <button id="blessings-btn" type="button"
+              class="w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold border border-[#d4af37] text-[#f3d98b] bg-[#560d18]/80 hover:bg-[#6e1220] active:scale-95 transition cursor-pointer">
+              🌸 Send Blessings
+            </button>
+            <p class="text-xs text-[#f3d98b]/80 mt-2">
+              <span id="blessing-count" class="font-bold">108</span> blessings showered
+            </p>
+          </div>
+        </div>
+
+        <!-- RSVP Card -->
+        <div class="rounded-3xl p-6 gold-border bg-[#30070e]/75 backdrop-blur-sm text-center flex flex-col items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-1">RSVP</p>
+            <h3 class="font-cinzel text-xl gold-text mb-2">Confirm Presence</h3>
+            <p class="text-sm text-[#fff8ee]/75 mb-5">
+              We would be overjoyed to celebrate our special day with you.
+            </p>
+          </div>
+          <button id="open-rsvp-btn" type="button"
+            class="w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#3b0a12] bg-gradient-to-r from-[#f3d98b] via-[#d4af37] to-[#f3d98b] shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+            💌 Send RSVP
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-14 px-5 text-center border-t border-[#d4af37]/20 mt-6">
+      <p class="text-xs uppercase tracking-[0.28em] text-[#f3d98b]/80 mb-2">With love &amp; gratitude</p>
+      <p class="font-script text-4xl sm:text-5xl gold-text mb-6">Abhishek &amp; Vaishnavi</p>
+      <button id="replay-doors-btn" type="button"
+        class="px-5 py-2 rounded-full text-xs uppercase tracking-[0.2em] border border-[#d4af37]/55 text-[#f3d98b] hover:bg-[#560d18]/70 transition cursor-pointer">
+        ↺ Replay Door Opening
+      </button>
+    </footer>
+  </main>
+
+  <!-- RSVP MODAL -->
+  <div id="rsvp-modal" class="fixed inset-0 z-[150] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl p-6 sm:p-8 gold-border bg-[#2e070e] text-center relative shadow-2xl">
+      <button id="close-rsvp-btn" type="button" aria-label="Close RSVP modal"
+        class="absolute top-4 right-4 text-[#f3d98b]/70 hover:text-[#f3d98b] text-xl cursor-pointer">✕</button>
+
+      <p class="text-xs uppercase tracking-[0.26em] text-[#d4af37] mb-1">RSVP</p>
+      <h3 class="font-cinzel text-2xl gold-text mb-4">Join Our Celebration</h3>
+
+      <form id="rsvp-form" class="space-y-4 text-left">
+        <div>
+          <label for="guest-name" class="block text-xs uppercase tracking-widest text-[#f3d98b] mb-1">Your Name</label>
+          <input id="guest-name" type="text" required placeholder="e.g., Rahul Sharma & Family"
+            class="w-full px-4 py-2.5 rounded-xl bg-[#1f0408] border border-[#d4af37]/40 text-[#fff8ee] placeholder-[#fff8ee]/35 focus:outline-none focus:border-[#f3d98b]" />
+        </div>
+        <div>
+          <label for="guest-wish" class="block text-xs uppercase tracking-widest text-[#f3d98b] mb-1">Wishes (Optional)</label>
+          <textarea id="guest-wish" rows="2" placeholder="Wishing Abhishek & Vaishnavi a lifetime of happiness!"
+            class="w-full px-4 py-2.5 rounded-xl bg-[#1f0408] border border-[#d4af37]/40 text-[#fff8ee] placeholder-[#fff8ee]/35 focus:outline-none focus:border-[#f3d98b]"></textarea>
+        </div>
+        <button type="submit"
+          class="w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#3b0a12] bg-gradient-to-r from-[#f3d98b] via-[#d4af37] to-[#f3d98b] shadow-lg hover:scale-[1.02] active:scale-95 transition cursor-pointer">
+          Confirm Attendance
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] max-w-[90vw] px-6 py-3 rounded-full bg-[#3b0a12] border border-[#d4af37] text-[#fff8ee] text-sm text-center shadow-2xl opacity-0 pointer-events-none transition-all duration-400">
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         1. AUTOMATIC BACKGROUND MUSIC CONTROLLER
+         ========================================= */
+      const bgMusic = document.getElementById('bg-music');
+      let musicStarted = false;
+
+      function startBackgroundMusic() {
+        if (!bgMusic) return;
+        bgMusic.loop = true;
+        bgMusic.muted = false;
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              musicStarted = true;
+            })
+            .catch(() => {
+              // Autoplay blocked by browser until first user gesture
+            });
+        }
+      }
+
+      function stopBackgroundMusic() {
+        if (!bgMusic) return;
+        bgMusic.pause();
+      }
+
+      // Guarantee restart when the song ends
+      bgMusic.addEventListener('ended', () => {
+        bgMusic.currentTime = 0;
+        startBackgroundMusic();
+      });
+
+      // Attempt immediate autoplay on load
+      window.addEventListener('load', startBackgroundMusic);
+
+      // Fallback: start on the very first interaction anywhere on the page
+      ['click', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+        document.addEventListener(evt, function unlockAudio() {
+          if (!musicStarted || bgMusic.paused) {
+            startBackgroundMusic();
+          }
+        }, { passive: true });
+      });
+
+      // Pause/stop when tab is hidden or page is closed; resume when visible again
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopBackgroundMusic();
+        } else {
+          startBackgroundMusic();
+        }
+      });
+
+      window.addEventListener('pagehide', stopBackgroundMusic);
+      window.addEventListener('beforeunload', stopBackgroundMusic);
+
+      /* =========================================
+         2. PETALS & GOLDEN SPARKLES CANVAS
+         ========================================= */
+      const petalsCanvas = document.getElementById('petals-canvas');
+      const pCtx = petalsCanvas.getContext('2d');
+      let petalsActive = true;
+      let particles = [];
+
+      function resizePetalsCanvas() {
+        petalsCanvas.width = window.innerWidth;
+        petalsCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizePetalsCanvas);
+      resizePetalsCanvas();
+
+      const petalColors = ['#ff9f1c', '#f57c00', '#d4af37', '#f3d98b', '#e63946', '#ffbf69'];
+
+      function createParticle(burst = false, xPos = null, yPos = null) {
+        const isSparkle = Math.random() < 0.35;
+        return {
+          x: xPos !== null ? xPos : Math.random() * petalsCanvas.width,
+          y: yPos !== null ? yPos : (burst ? petalsCanvas.height * 0.45 : -20 - Math.random() * 80),
+          vx: burst ? (Math.random() - 0.5) * 9 : (Math.random() - 0.5) * 1.4,
+          vy: burst ? (Math.random() * -8 - 2) : (Math.random() * 1.4 + 0.9),
+          size: isSparkle ? (Math.random() * 3 + 1.5) : (Math.random() * 7 + 5),
+          color: isSparkle ? '#f3d98b' : petalColors[Math.floor(Math.random() * petalColors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.08,
+          isSparkle,
+          life: burst ? 1 : 0.95,
+          burst
+        };
+      }
+
+      // Gentle initial ambient petals
+      for (let i = 0; i < 18; i++) {
+        const p = createParticle(false);
+        p.y = Math.random() * window.innerHeight;
+        particles.push(p);
+      }
+
+      function burstPetals(count = 55) {
+        const cx = petalsCanvas.width / 2;
+        const cy = petalsCanvas.height * 0.42;
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle(true, cx + (Math.random() - 0.5) * 140, cy));
+        }
+      }
+
+      function animatePetals() {
+        pCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+
+        if (petalsActive && particles.length < 28 && Math.random() < 0.06) {
+          particles.push(createParticle(false));
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.burst) {
+            p.vy += 0.14; // gravity
+            p.vx *= 0.99;
+            p.life -= 0.008;
+          } else {
+            p.vx += Math.sin(p.y * 0.015) * 0.01;
+          }
+
+          if (p.life <= 0 || p.y > petalsCanvas.height + 40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          pCtx.save();
+          pCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rot);
+          pCtx.fillStyle = p.color;
+
+          if (p.isSparkle) {
+            pCtx.beginPath();
+            pCtx.arc(0, 0, p.size, 0, Math.PI * 2);
+            pCtx.fill();
+          } else {
+            pCtx.beginPath();
+            pCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+          pCtx.restore();
+        }
+
+        requestAnimationFrame(animatePetals);
+      }
+      animatePetals();
+
+      const petalsBtn = document.getElementById('toggle-petals-btn');
+      petalsBtn.addEventListener('click', () => {
+        petalsActive = !petalsActive;
+        petalsBtn.style.opacity = petalsActive ? '1' : '0.45';
+        showToast(petalsActive ? 'Floating petals on' : 'Floating petals paused');
+      });
+
+      /* =========================================
+         3. STAGE 1: DOOR OPENING (TAP THE GOLDEN SEAL)
+         ========================================= */
+      const doorOverlay = document.getElementById('door-overlay');
+      const waxSealBtn = document.getElementById('wax-seal-btn');
+      const replayDoorsBtn = document.getElementById('replay-doors-btn');
+
+      let doorsOpened = false;
+
+      function openDoors() {
+        if (doorsOpened) return;
+        doorsOpened = true;
+        doorOverlay.classList.add('opened');
+        burstPetals(75);
+        startBackgroundMusic();
+        setTimeout(() => {
+          doorOverlay.classList.add('hidden-overlay');
+        }, 1650);
+      }
+
+      function resetDoors() {
+        doorsOpened = false;
+        doorOverlay.classList.remove('hidden-overlay');
+        // Force reflow
+        void doorOverlay.offsetWidth;
+        doorOverlay.classList.remove('opened');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      waxSealBtn.addEventListener('click', openDoors);
+      if (replayDoorsBtn) replayDoorsBtn.addEventListener('click', resetDoors);
+
+      /* =========================================
+         4. LIVE COUNTDOWN TIMER (IST)
+         ========================================= */
+      const targetDate = new Date('2027-01-29T12:07:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+      const cdNote = document.getElementById('cd-note');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMinutes.textContent = '00';
+          cdSeconds.textContent = '00';
+          cdNote.textContent = 'The auspicious Muhurat has arrived! Shubh Vivah!';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMinutes.textContent = String(minutes).padStart(2, '0');
+        cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =========================================
+         5. SCRATCH-TO-REVEAL CANVAS
+         ========================================= */
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const sCtx = scratchCanvas.getContext('2d');
+      const revealScratchBtn = document.getElementById('reveal-scratch-btn');
+      let isScratching = false;
+      let scratchRevealed = false;
+
+      function initScratchCanvas() {
+        const rect = scratchCanvas.parentElement.getBoundingClientRect();
+        scratchCanvas.width = rect.width || 360;
+        scratchCanvas.height = rect.height || 170;
+
+        // Metallic Gold Gradient Foil
+        const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+        grad.addColorStop(0, '#9a741b');
+        grad.addColorStop(0.3, '#f3d98b');
+        grad.addColorStop(0.55, '#d4af37');
+        grad.addColorStop(0.8, '#fae39c');
+        grad.addColorStop(1, '#8d6412');
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+        // Label on Foil
+        sCtx.fillStyle = '#3b0a12';
+        sCtx.font = 'bold 16px "Cinzel Decorative", serif';
+        sCtx.textAlign = 'center';
+        sCtx.textBaseline = 'middle';
+        sCtx.fillText('Scratch Here', scratchCanvas.width / 2, scratchCanvas.height / 2 - 12);
+        sCtx.font = 'italic 15px "Cormorant Garamond", serif';
+        sCtx.fillText('to uncover the Muhurat', scratchCanvas.width / 2, scratchCanvas.height / 2 + 14);
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (scratchRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        sCtx.globalCompositeOperation = 'destination-out';
+        sCtx.beginPath();
+        sCtx.arc(x, y, 24, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      function revealScratchCard() {
+        scratchRevealed = true;
+        scratchCanvas.style.opacity = '0';
+        scratchCanvas.style.pointerEvents = 'none';
+        burstPetals(30);
+      }
+
+      window.addEventListener('load', initScratchCanvas);
+      scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => { if (isScratching) scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => { isScratching = false; });
+
+      scratchCanvas.addEventListener('touchstart', (e) => {
+        isScratching = true;
+        scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      scratchCanvas.addEventListener('touchmove', (e) => {
+        if (isScratching) {
+          scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => { isScratching = false; });
+
+      revealScratchBtn.addEventListener('click', revealScratchCard);
+
+      /* =========================================
+         6. ADD TO CALENDAR (.ics Download)
+         ========================================= */
+      document.getElementById('add-calendar-btn').addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Abhishek and Vaishnavi Wedding//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20270129T063700Z',
+          'DTEND:20270129T093700Z',
+          'SUMMARY:Wedding of Abhishek & Vaishnavi',
+          'DESCRIPTION:Auspicious Muhurat at 12:07 PM IST. Padmpratp Multipurpose Hall, Sangli Road, Ichalkranji.',
+          'LOCATION:Padmpratp Multipurpose Hall\\, Sangli Road\\, In front of old Raj Castle\\, Ichalkranji',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'Abhishek-Vaishnavi-Wedding.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Calendar invite downloaded!');
+      });
+
+      /* =========================================
+         7. SHOWER BLESSINGS & RSVP MODAL
+         ========================================= */
+      let blessingCount = 108;
+      const blessingCountEl = document.getElementById('blessing-count');
+      document.getElementById('blessings-btn').addEventListener('click', () => {
+        blessingCount += 1;
+        blessingCountEl.textContent = blessingCount;
+        burstPetals(45);
+        startBackgroundMusic();
+        showToast('Thank you for your warm blessings! 🌸');
+      });
+
+      const rsvpModal = document.getElementById('rsvp-modal');
+      const openRsvpBtn = document.getElementById('open-rsvp-btn');
+      const closeRsvpBtn = document.getElementById('close-rsvp-btn');
+      const rsvpForm = document.getElementById('rsvp-form');
+
+      openRsvpBtn.addEventListener('click', () => {
+        rsvpModal.classList.remove('hidden');
+        rsvpModal.classList.add('flex');
+      });
+
+      closeRsvpBtn.addEventListener('click', () => {
+        rsvpModal.classList.add('hidden');
+        rsvpModal.classList.remove('flex');
+      });
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        rsvpModal.classList.add('hidden');
+        rsvpModal.classList.remove('flex');
+        rsvpForm.reset();
+        burstPetals(40);
+        showToast("Thank you for your warm wishes! We can't wait to celebrate with you.");
+      });
+
+      /* =========================================
+         8. TOAST & SCROLL REVEAL
+         ========================================= */
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.style.opacity = '0';
+        }, 3200);
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
