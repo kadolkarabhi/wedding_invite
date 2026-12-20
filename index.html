@@ -543,9 +543,9 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE BLESSINGS & RSVP SECTION -->
+    <!-- INTERACTIVE BLESSINGS SECTION -->
     <section class="py-12 px-5 reveal">
-      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="max-w-md mx-auto">
         <!-- Shower Blessings Card -->
         <div class="rounded-3xl p-6 gold-border bg-[#30070e]/75 backdrop-blur-sm text-center flex flex-col items-center justify-between">
           <div>
@@ -566,20 +566,6 @@
           </div>
         </div>
 
-        <!-- RSVP Card -->
-        <div class="rounded-3xl p-6 gold-border bg-[#30070e]/75 backdrop-blur-sm text-center flex flex-col items-center justify-between">
-          <div>
-            <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-1">RSVP</p>
-            <h3 class="font-cinzel text-xl gold-text mb-2">Confirm Presence</h3>
-            <p class="text-sm text-[#fff8ee]/75 mb-5">
-              We would be overjoyed to celebrate our special day with you.
-            </p>
-          </div>
-          <button id="open-rsvp-btn" type="button"
-            class="w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#3b0a12] bg-gradient-to-r from-[#f3d98b] via-[#d4af37] to-[#f3d98b] shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
-            💌 Send RSVP
-          </button>
-        </div>
       </div>
     </section>
 
@@ -593,34 +579,6 @@
       </button>
     </footer>
   </main>
-
-  <!-- RSVP MODAL -->
-  <div id="rsvp-modal" class="fixed inset-0 z-[150] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-3xl p-6 sm:p-8 gold-border bg-[#2e070e] text-center relative shadow-2xl">
-      <button id="close-rsvp-btn" type="button" aria-label="Close RSVP modal"
-        class="absolute top-4 right-4 text-[#f3d98b]/70 hover:text-[#f3d98b] text-xl cursor-pointer">✕</button>
-
-      <p class="text-xs uppercase tracking-[0.26em] text-[#d4af37] mb-1">RSVP</p>
-      <h3 class="font-cinzel text-2xl gold-text mb-4">Join Our Celebration</h3>
-
-      <form id="rsvp-form" class="space-y-4 text-left">
-        <div>
-          <label for="guest-name" class="block text-xs uppercase tracking-widest text-[#f3d98b] mb-1">Your Name</label>
-          <input id="guest-name" type="text" required placeholder="e.g., Rahul Sharma & Family"
-            class="w-full px-4 py-2.5 rounded-xl bg-[#1f0408] border border-[#d4af37]/40 text-[#fff8ee] placeholder-[#fff8ee]/35 focus:outline-none focus:border-[#f3d98b]" />
-        </div>
-        <div>
-          <label for="guest-wish" class="block text-xs uppercase tracking-widest text-[#f3d98b] mb-1">Wishes (Optional)</label>
-          <textarea id="guest-wish" rows="2" placeholder="Wishing Abhishek & Vaishnavi a lifetime of happiness!"
-            class="w-full px-4 py-2.5 rounded-xl bg-[#1f0408] border border-[#d4af37]/40 text-[#fff8ee] placeholder-[#fff8ee]/35 focus:outline-none focus:border-[#f3d98b]"></textarea>
-        </div>
-        <button type="submit"
-          class="w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#3b0a12] bg-gradient-to-r from-[#f3d98b] via-[#d4af37] to-[#f3d98b] shadow-lg hover:scale-[1.02] active:scale-95 transition cursor-pointer">
-          Confirm Attendance
-        </button>
-      </form>
-    </div>
-  </div>
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast"
@@ -959,7 +917,7 @@
       });
 
       /* =========================================
-         7. SHOWER BLESSINGS & RSVP MODAL
+         7. SHOWER BLESSINGS
          ========================================= */
       let blessingCount = 108;
       const blessingCountEl = document.getElementById('blessing-count');
@@ -969,30 +927,6 @@
         burstPetals(45);
         startBackgroundMusic();
         showToast('Thank you for your warm blessings! 🌸');
-      });
-
-      const rsvpModal = document.getElementById('rsvp-modal');
-      const openRsvpBtn = document.getElementById('open-rsvp-btn');
-      const closeRsvpBtn = document.getElementById('close-rsvp-btn');
-      const rsvpForm = document.getElementById('rsvp-form');
-
-      openRsvpBtn.addEventListener('click', () => {
-        rsvpModal.classList.remove('hidden');
-        rsvpModal.classList.add('flex');
-      });
-
-      closeRsvpBtn.addEventListener('click', () => {
-        rsvpModal.classList.add('hidden');
-        rsvpModal.classList.remove('flex');
-      });
-
-      rsvpForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        rsvpModal.classList.add('hidden');
-        rsvpModal.classList.remove('flex');
-        rsvpForm.reset();
-        burstPetals(40);
-        showToast("Thank you for your warm wishes! We can't wait to celebrate with you.");
       });
 
       /* =========================================
